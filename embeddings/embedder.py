@@ -449,20 +449,22 @@ class PGVectorStore:
                      filters: Optional[Dict] = None) -> List[RetrievalResult]:
         import json as _json
         q_vec = await self._embedder.embed_one(query)
-        where = "1=1"
-        if filters and filters.get("city"):
-            where += f" AND metadata->>'city' = '{filters['city']}'"
-        if filters and filters.get("mcc_code"):
-            where += f" AND metadata->>'mcc_code' = '{filters['mcc_code']}'"
-        sql = f"""
+        filters = filters or {}
+        city = filters.get("city")
+        mcc = filters.get("mcc_code")
+        sql = """
             SELECT merchant_id, chunk_text, 1 - (embedding <=> $1::vector) AS score, metadata
             FROM merchant_embeddings
-            WHERE {where}
+            WHERE ($2::text IS NULL OR metadata->>'city' = $2::text)
+              AND ($3::text IS NULL OR metadata->>'mcc_code' = $3::text)
             ORDER BY embedding <=> $1::vector
-            LIMIT {top_k * 3}
+            LIMIT $4::bigint
         """
         async with self._pool.acquire() as conn:
-            rows = await conn.fetch(sql, str(q_vec))
+            rows = await conn.fetch(
+                sql, str(q_vec), str(city) if city else None,
+                str(mcc) if mcc else None, top_k * 3,
+            )
         seen = set()
         results = []
         for row in rows:
