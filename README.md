@@ -138,6 +138,7 @@ pip install fastapi uvicorn pydantic pydantic-settings anthropic \
 
 ```bash
 cp .env.example .env
+# For the optional pgvector profile, set POSTGRES_PASSWORD in .env before startup.
 # Set ANTHROPIC_API_KEY (minimum required for LLM answers)
 # All other services have local fallbacks — no cloud accounts needed to start
 ```
@@ -283,4 +284,6 @@ See `get_yelp_data.py` for automated download instructions.
 
 ---
 
-*Built by Sarang Gosavi · 2026 AI Data Platform Portfolio · Chicago, IL*
+### Local development security
+
+Published Compose ports listen on loopback only. Keep real credentials out of source control. For a new pgvector database, set a unique POSTGRES_PASSWORD in the local .env file. The PostgreSQL image requires a password to initialize. Changing this variable does not rotate the password on an existing volume. Change any previously used default in PostgreSQL and update local clients before reuse.

@@ -1,0 +1,17 @@
+**
+!*.py
+!requirements.txt
+!agents/
+!agents/*.py
+!data/
+!data/*.py
+!embeddings/
+!embeddings/*.py
+!ingestion/
+!ingestion/*.py
+!observability/
+!observability/*.py
+!rag_api/
+!rag_api/*.py
+!transform/
+!transform/**/*.py

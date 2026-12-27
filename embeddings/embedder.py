@@ -395,7 +395,7 @@ class PGVectorStore:
     """
     pgvector — local Postgres with vector similarity search.
     Excellent for benchmarking vs Pinecone on same data.
-    Setup: docker run -p 5432:5432 -e POSTGRES_PASSWORD=password pgvector/pgvector:pg16
+    Setup: set POSTGRES_PASSWORD in .env and run docker compose --profile pgvector up postgres
     """
 
     CREATE_TABLE = """

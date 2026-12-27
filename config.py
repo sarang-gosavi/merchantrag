@@ -125,7 +125,7 @@ LANGCHAIN_TRACING_V2=true
 # USE_LOCAL_VECTORS=false
 
 # ── pgvector (local Postgres) ──────────────────────────────────────────────────
-# PGVECTOR_URL=postgresql://postgres:password@localhost:5432/merchantrag
+# PGVECTOR_URL=<local connection URI>
 # VECTOR_BACKEND=pgvector
 # USE_LOCAL_VECTORS=false
 

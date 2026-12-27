@@ -1,8 +1,6 @@
 FROM python:3.11-slim
 
-LABEL maintainer="Sarang Gosavi"
 LABEL description="MerchantRAG — Production RAG pipeline over merchant intelligence data"
-LABEL repo="github.com/saranggosavi/merchantrag"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         curl build-essential git \
